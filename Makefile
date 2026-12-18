@@ -2,13 +2,8 @@ SCRIPTS_DIRECTORY ?= $(abspath $(CURDIR)/../scripts)
 
 .PHONY: setup help deps test format clean release publish-release setup-hooks push-and-publish logs compile
 
-help:
-	@echo "Bot Army — General-purpose orchestrator"
-	@echo "  make setup    - deps + git hooks"
-	@echo "  make test"
-	@echo "  make release  - prod release (general_purpose_bot)"
 
-setup: deps setup-hooks
+setup: deps setup-hooks ## deps + git hooks
 	@echo "✓ Setup complete"
 
 _compile-impl:
@@ -17,7 +12,7 @@ _compile-impl:
 deps:
 	$(MIX) deps.get
 
-test:
+test: ## 
 	$(MIX) test
 
 format:
@@ -27,7 +22,7 @@ clean:
 	$(MIX) clean
 	rm -rf _build cover
 
-release: deps test
+release: deps test ## prod release (general_purpose_bot)
 	rm -rf _build/prod/rel/general_purpose_bot
 	MIX_ENV=prod $(MIX) release general_purpose_bot
 	@echo "✓ Release: _build/prod/rel/general_purpose_bot/"
@@ -66,3 +61,4 @@ $(warning bot_army_infra not found at $(BOT_ARMY_COMMON_MK) - shared targets una
 else
 include $(BOT_ARMY_COMMON_MK)
 endif
+HELP_TITLE := Bot Army — General-purpose orchestrator
